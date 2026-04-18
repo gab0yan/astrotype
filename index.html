@@ -1,9 +1,21 @@
-<html>
+<!DOCTYPE html>
+<html lang="en">
   <head>
-    <title>Simple Page</title>
+    <meta charset="UTF-8">
+    <title>Astrotype</title>
+    <link rel="stylesheet" href="style.css">
   </head>
   <body>
-    <h1>Simple Page Header</h1>
-    <p>This is a simple HTML page</p>
+    <h2>Բառեր</h2>
+    <label>Length:</label>
+    <input type="number" id="lengthFilter" placeholder="any">
+
+    <label>Min Frequency:</label>
+    <input type="number" step="0.1" id="minFreq" placeholder="any">
+
+    <button onclick="generate()">REFRESH</button>
+
+    <div id="words"></div>
+    <script src="script.js"></script>
   </body>
 </html>

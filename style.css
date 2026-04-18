@@ -1,0 +1,16 @@
+body {
+    font-family: Arial;
+    padding: 20px;
+    background: #111;
+    color: #eee;
+}
+
+button, select, input {
+    margin: 5px;
+    padding: 6px;
+}
+
+.word {
+    font-size: 30px;
+    margin: 4px 0;
+}

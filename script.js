@@ -1,8 +1,30 @@
 let wordsData = {};
+let currentLang = "hy";
+
+const translations = {
+    hy: {
+        title: "Բառեր",
+        length: "Երկարություն:",
+        freq: "Նվազագույն հաճախականություն:",
+        refresh: "Թարմացնել",
+        button: "Eng"
+    },
+    en: {
+        title: "Words",
+        length: "Length:",
+        freq: "Min Frequency",
+        refresh: "Refresh",
+        button: "Arm"
+    }
+}
 
 async function loadData() {
-    const res = await fetch("data.json");
-    wordsData = await res.json()
+    try {
+        const res = await fetch("data.json");
+        wordsData = await res.json();
+    } catch (error) {
+        console.error("Error loading data:", error);
+    }
 }
 
 function getFilteredWords() {
@@ -32,6 +54,16 @@ function generate(){
         div.textContent = `${word} (freq: ${freq}, len: ${len})`;
         container.appendChild(div);
     })
+}
+
+function changeLanguage(){
+    currentLang = currentLang === "hy" ? "en" : "hy";
+    const language = translations[currentLang];
+    document.getElementById("title").textContent = language.title;
+    document.getElementById("lengthFilterLabel").textContent = language.length;
+    document.getElementById("minFreqLabel").textContent = language.freq;
+    document.getElementById("refreshButton").textContent = language.refresh;
+    document.getElementById("languageButton").textContent = language.button;
 }
 
 loadData();
